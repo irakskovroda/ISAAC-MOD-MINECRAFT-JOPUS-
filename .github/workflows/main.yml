@@ -1,0 +1,100 @@
+name: Build Isaac Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Organize project files
+        run: |
+          mkdir -p gradle/wrapper
+          mkdir -p src/main/java/com/isaacmod/entity src/main/java/com/isaacmod/item
+          mkdir -p src/client/java/com/isaacmod/client/model src/client/java/com/isaacmod/client/renderer
+          mkdir -p src/main/resources/assets/isaacmod/lang
+          mkdir -p src/main/resources/assets/isaacmod/items
+          mkdir -p src/main/resources/assets/isaacmod/models/item
+          mkdir -p src/main/resources/assets/isaacmod/textures/entity
+          mkdir -p src/main/resources/assets/isaacmod/textures/item
+          mkdir -p src/main/resources/data/isaacmod/recipe
+
+          [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/
+          [ -f IsaacMod.java ] && mv IsaacMod.java src/main/java/com/isaacmod/
+          for f in IsaacEntity.java TearEntity.java IsaacBombEntity.java; do
+            [ -f "$f" ] && mv "$f" src/main/java/com/isaacmod/entity/
+          done
+          for f in ArtifactItem.java BibleItem.java BrimstoneItem.java D6Item.java IsaacBombItem.java MomsKnifeItem.java RedHeartItem.java TearItem.java; do
+            [ -f "$f" ] && mv "$f" src/main/java/com/isaacmod/item/
+          done
+          [ -f IsaacModClient.java ] && mv IsaacModClient.java src/client/java/com/isaacmod/
+          [ -f IsaacEntityModel.java ] && mv IsaacEntityModel.java src/client/java/com/isaacmod/client/model/
+          for f in IsaacEntityRenderer.java IsaacRenderState.java; do
+            [ -f "$f" ] && mv "$f" src/client/java/com/isaacmod/client/renderer/
+          done
+
+          [ -f fabric.mod.json ] && mv fabric.mod.json src/main/resources/
+          [ -f icon.png ] && mv icon.png src/main/resources/assets/isaacmod/
+          [ -f en_us.json ] && mv en_us.json src/main/resources/assets/isaacmod/lang/
+          [ -f ru_ru.json ] && mv ru_ru.json src/main/resources/assets/isaacmod/lang/
+          for f in isaac.png isaac_demon.png; do
+            [ -f "$f" ] && mv "$f" src/main/resources/assets/isaacmod/textures/entity/
+          done
+          for f in isaac_spawn_egg.png bible.png brimstone.png sacred_heart.png spoon_bender.png polyphemus.png sad_onion.png crickets_head.png scorpio.png holy_mantle.png growth_hormones.png moms_knife.png d6.png tear.png red_heart.png soul_heart.png golden_heart.png isaac_bomb.png; do
+            [ -f "$f" ] && mv "$f" src/main/resources/assets/isaacmod/textures/item/
+          done
+
+          python3 - << 'EOF'
+          import json
+          from pathlib import Path
+          items = ["isaac_spawn_egg","bible","brimstone","sacred_heart","spoon_bender","polyphemus","sad_onion","crickets_head","scorpio","holy_mantle","growth_hormones","moms_knife","d6","tear","red_heart","soul_heart","golden_heart","isaac_bomb"]
+          for it in items:
+              Path(f"src/main/resources/assets/isaacmod/items/{it}.json").write_text(json.dumps({"model":{"type":"minecraft:model","model":f"isaacmod:item/{it}"}}))
+              parent = "minecraft:item/handheld" if it == "moms_knife" else "minecraft:item/generated"
+              Path(f"src/main/resources/assets/isaacmod/models/item/{it}.json").write_text(json.dumps({"parent":parent,"textures":{"layer0":f"isaacmod:item/{it}"}}))
+          recipes = {
+              "isaac_spawn_egg": {"type":"minecraft:crafting_shaped","pattern":["TTT","EAE","RRR"],"key":{"T":"minecraft:ghast_tear","E":"minecraft:egg","A":"minecraft:apple","R":"minecraft:redstone"},"result":{"id":"isaacmod:isaac_spawn_egg","count":1}},
+              "bible": {"type":"minecraft:crafting_shaped","pattern":[" G ","GBG"," F "],"key":{"G":"minecraft:gold_ingot","B":"minecraft:book","F":"minecraft:feather"},"result":{"id":"isaacmod:bible","count":1}},
+              "brimstone": {"type":"minecraft:crafting_shaped","pattern":["RBR","BOB","RBR"],"key":{"R":"minecraft:redstone","B":"minecraft:blaze_powder","O":"minecraft:obsidian"},"result":{"id":"isaacmod:brimstone","count":1}},
+              "sacred_heart": {"type":"minecraft:crafting_shaped","pattern":["LGL","GAG","LGL"],"key":{"L":"minecraft:glowstone_dust","G":"minecraft:ghast_tear","A":"minecraft:golden_apple"},"result":{"id":"isaacmod:sacred_heart","count":1}},
+              "spoon_bender": {"type":"minecraft:crafting_shaped","pattern":[" E "," A "," I "],"key":{"E":"minecraft:ender_pearl","A":"minecraft:amethyst_shard","I":"minecraft:iron_ingot"},"result":{"id":"isaacmod:spoon_bender","count":1}},
+              "polyphemus": {"type":"minecraft:crafting_shaped","pattern":[" T ","DED"," T "],"key":{"T":"minecraft:ghast_tear","D":"minecraft:diamond","E":"minecraft:ender_eye"},"result":{"id":"isaacmod:polyphemus","count":1}},
+              "sad_onion": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:ghast_tear","minecraft:sugar","minecraft:glowstone_dust"],"result":{"id":"isaacmod:sad_onion","count":1}},
+              "crickets_head": {"type":"minecraft:crafting_shaped","pattern":["BGB","RBR","   "],"key":{"B":"minecraft:bone","G":"minecraft:gold_ingot","R":"minecraft:redstone"},"result":{"id":"isaacmod:crickets_head","count":1}},
+              "scorpio": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:spider_eye","minecraft:pufferfish","minecraft:emerald"],"result":{"id":"isaacmod:scorpio","count":1}},
+              "holy_mantle": {"type":"minecraft:crafting_shaped","pattern":["FGF","GSG","FGF"],"key":{"F":"minecraft:feather","G":"minecraft:gold_ingot","S":"minecraft:shield"},"result":{"id":"isaacmod:holy_mantle","count":1}},
+              "growth_hormones": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:blaze_powder","minecraft:sugar","minecraft:glass_bottle"],"result":{"id":"isaacmod:growth_hormones","count":1}},
+              "moms_knife": {"type":"minecraft:crafting_shaped","pattern":["  D"," I ","S  "],"key":{"D":"minecraft:diamond","I":"minecraft:iron_ingot","S":"minecraft:stick"},"result":{"id":"isaacmod:moms_knife","count":1}},
+              "d6": {"type":"minecraft:crafting_shaped","pattern":["RRR","RDR","RRR"],"key":{"R":"minecraft:redstone","D":"minecraft:diamond"},"result":{"id":"isaacmod:d6","count":1}},
+              "tear": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:ghast_tear","minecraft:water_bucket"],"result":{"id":"isaacmod:tear","count":8}},
+              "red_heart": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:apple","minecraft:redstone"],"result":{"id":"isaacmod:red_heart","count":1}},
+              "soul_heart": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:apple","minecraft:lapis_lazuli"],"result":{"id":"isaacmod:soul_heart","count":1}},
+              "golden_heart": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:golden_apple","isaacmod:red_heart"],"result":{"id":"isaacmod:golden_heart","count":1}},
+              "isaac_bomb": {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:gunpowder","minecraft:iron_nugget"],"result":{"id":"isaacmod:isaac_bomb","count":2}}
+          }
+          for k, v in recipes.items():
+              Path(f"src/main/resources/data/isaacmod/recipe/{k}.json").write_text(json.dumps(v))
+          EOF
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Build Mod
+        run: gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: isaacmod-jar
+          path: build/libs/isaacmod-*.jar
