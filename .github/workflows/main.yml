@@ -12,8 +12,16 @@ jobs:
 
       - name: Organize project files
         run: |
-          sed -i 's/ParticleTypes.DRAGON_BREATH/ParticleTypes.WITCH/g' src/main/java/com/isaacmod/entity/IsaacEntity.java
-          gradle build
+          mkdir -p gradle/wrapper
+          mkdir -p src/main/java/com/isaacmod/entity src/main/java/com/isaacmod/item
+          mkdir -p src/client/java/com/isaacmod/client/model src/client/java/com/isaacmod/client/renderer
+          mkdir -p src/main/resources/assets/isaacmod/lang
+          mkdir -p src/main/resources/assets/isaacmod/items
+          mkdir -p src/main/resources/assets/isaacmod/models/item
+          mkdir -p src/main/resources/assets/isaacmod/textures/entity
+          mkdir -p src/main/resources/assets/isaacmod/textures/item
+          mkdir -p src/main/resources/data/isaacmod/recipe
+
           [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/
           [ -f IsaacMod.java ] && mv IsaacMod.java src/main/java/com/isaacmod/
           for f in IsaacEntity.java TearEntity.java IsaacBombEntity.java; do
@@ -38,6 +46,8 @@ jobs:
           for f in isaac_spawn_egg.png bible.png brimstone.png sacred_heart.png spoon_bender.png polyphemus.png sad_onion.png crickets_head.png scorpio.png holy_mantle.png growth_hormones.png moms_knife.png d6.png tear.png red_heart.png soul_heart.png golden_heart.png isaac_bomb.png; do
             [ -f "$f" ] && mv "$f" src/main/resources/assets/isaacmod/textures/item/
           done
+
+          sed -i 's/ParticleTypes.DRAGON_BREATH/ParticleTypes.WITCH/g' src/main/java/com/isaacmod/entity/IsaacEntity.java
 
           python3 - << 'EOF'
           import json
