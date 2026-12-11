@@ -11,17 +11,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Organize project files
-        run: |
-          mkdir -p gradle/wrapper
-          mkdir -p src/main/java/com/isaacmod/entity src/main/java/com/isaacmod/item
-          mkdir -p src/client/java/com/isaacmod/client/model src/client/java/com/isaacmod/client/renderer
-          mkdir -p src/main/resources/assets/isaacmod/lang
-          mkdir -p src/main/resources/assets/isaacmod/items
-          mkdir -p src/main/resources/assets/isaacmod/models/item
-          mkdir -p src/main/resources/assets/isaacmod/textures/entity
-          mkdir -p src/main/resources/assets/isaacmod/textures/item
-          mkdir -p src/main/resources/data/isaacmod/recipe
-
+run: |
+          sed -i 's/ParticleTypes.DRAGON_BREATH/ParticleTypes.WITCH/g' src/main/java/com/isaacmod/entity/IsaacEntity.java
+          gradle build
           [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/
           [ -f IsaacMod.java ] && mv IsaacMod.java src/main/java/com/isaacmod/
           for f in IsaacEntity.java TearEntity.java IsaacBombEntity.java; do
