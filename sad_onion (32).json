@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:ghast_tear",
+    "minecraft:sugar",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "isaacmod:sad_onion",
+    "count": 1
+  }
+}

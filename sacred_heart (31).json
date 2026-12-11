@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "GAG",
+    "LGL"
+  ],
+  "key": {
+    "L": "minecraft:glowstone_dust",
+    "G": "minecraft:ghast_tear",
+    "A": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "isaacmod:sacred_heart",
+    "count": 1
+  }
+}

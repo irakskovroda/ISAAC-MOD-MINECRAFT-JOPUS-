@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:apple",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "isaacmod:soul_heart",
+    "count": 1
+  }
+}

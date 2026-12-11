@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GBG",
+    " F "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:book",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "isaacmod:bible",
+    "count": 1
+  }
+}

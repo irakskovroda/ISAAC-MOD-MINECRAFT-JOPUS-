@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "DED",
+    " T "
+  ],
+  "key": {
+    "T": "minecraft:ghast_tear",
+    "D": "minecraft:diamond",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "isaacmod:polyphemus",
+    "count": 1
+  }
+}

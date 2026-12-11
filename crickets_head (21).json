@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BGB",
+    "RBR",
+    "   "
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "isaacmod:crickets_head",
+    "count": 1
+  }
+}

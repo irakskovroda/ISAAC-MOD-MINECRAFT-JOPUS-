@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    " A ",
+    " I "
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "A": "minecraft:amethyst_shard",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "isaacmod:spoon_bender",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spider_eye",
+    "minecraft:pufferfish",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "isaacmod:scorpio",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FGF",
+    "GSG",
+    "FGF"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:shield"
+  },
+  "result": {
+    "id": "isaacmod:holy_mantle",
+    "count": 1
+  }
+}

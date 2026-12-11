@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RBR",
+    "BOB",
+    "RBR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "B": "minecraft:blaze_powder",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "isaacmod:brimstone",
+    "count": 1
+  }
+}

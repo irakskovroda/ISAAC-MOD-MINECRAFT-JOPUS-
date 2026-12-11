@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:ghast_tear",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "isaacmod:tear",
+    "count": 8
+  }
+}

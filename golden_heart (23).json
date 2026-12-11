@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:golden_apple",
+    "isaacmod:red_heart"
+  ],
+  "result": {
+    "id": "isaacmod:golden_heart",
+    "count": 1
+  }
+}

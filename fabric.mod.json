@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "isaacmod",
+  "version": "${version}",
+  "name": "Isaac Mod",
+  "description": "Adds neutral & tameable Isaac, Brimstone, Sacred Heart, synergies, and 15+ Binding of Isaac items to Minecraft 1.21.11!",
+  "authors": [
+    "Gemini"
+  ],
+  "license": "MIT",
+  "icon": "assets/isaacmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.isaacmod.IsaacMod"
+    ],
+    "client": [
+      "com.isaacmod.IsaacModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

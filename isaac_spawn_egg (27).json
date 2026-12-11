@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "EAE",
+    "RRR"
+  ],
+  "key": {
+    "T": "minecraft:ghast_tear",
+    "E": "minecraft:egg",
+    "A": "minecraft:apple",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "isaacmod:isaac_spawn_egg",
+    "count": 1
+  }
+}
